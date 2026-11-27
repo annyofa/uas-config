@@ -1,0 +1,18 @@
+server {
+    listen 80;
+    listen [::]:80;
+
+    server_name a11202516508.local www.a11202516508.local;
+
+    root /var/www/a11202516508;
+    index index.php index.html;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php8.5-fpm.sock;
+    }
+}

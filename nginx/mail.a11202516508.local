@@ -1,0 +1,22 @@
+server {
+    listen 80;
+    listen [::]:80;
+
+    server_name mail.a11202516508.local;
+
+    root /usr/share/roundcube;
+    index index.php;
+
+    location / {
+        try_files $uri $uri/ =404;
+    }
+
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php8.5-fpm.sock;
+    }
+
+    location ~ ^/(config|temp|logs)/ {
+        deny all;
+    }
+}

@@ -1,0 +1,16 @@
+$TTL 604800
+@   IN  SOA ns1.a11202516508.local. admin.a11202516508.local. (
+        3
+        604800
+        86400
+        2419200
+        604800 )
+
+@       IN  NS  ns1.a11202516508.local.
+ns1     IN  A   192.168.65.8
+@       IN  A   192.168.65.8
+www     IN  A   192.168.65.8
+admin IN A 192.168.65.8
+ftp   IN A 192.168.65.8
+mail  IN A 192.168.65.8
+@     IN MX 10 mail.a11202516508.local.
